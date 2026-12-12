@@ -1,7 +1,7 @@
 # LSP-dynotable
 
-This package connects Sublime Text to [DynoTable](https://dynotable.com), the DynamoDB client.
-DynoTable gives the language features for your DynoTable SQL, PartiQL and OpenSearch files.
+Connect Sublime Text to the [DynoTable](https://dynotable.com) desktop client to get language features
+in DynoTable SQL, PartiQL and OpenSearch files.
 
 ## Install
 
@@ -13,7 +13,7 @@ DynoTable gives the language features for your DynoTable SQL, PartiQL and OpenSe
 
 - Completion, diagnostics, hover and formatting.
 - Rename of table aliases.
-- Inlay hints, when you switch them on: set `"show_inlay_hints": true` in the LSP settings, or run
+- Inlay hints. Set `"show_inlay_hints": true` in the LSP settings or run
   "LSP: Toggle Inlay Hints".
 - DynoTable SQL files: `.dtsql` and `.dynotable.sql`.
 - PartiQL files: `.partiql`.
@@ -30,8 +30,8 @@ The package does not attach to plain `.sql` or `.json` files.
 
 Click the **Run** lens above a statement. The rows show in the "DynoTable Results" panel at the
 bottom of the window, with a summary line under the table. SQL and PartiQL statements can also get
-an **Open in DynoTable** lens. It opens the statement's table in the app. OpenSearch files get no
-lenses: use "DynoTable: Run Statement".
+an **Open in DynoTable** lens that opens the statement's table in the app. To run OpenSearch queries,
+use "DynoTable: Run Statement" from the Command Palette.
 
 You can also use the Command Palette:
 
@@ -45,10 +45,9 @@ You can also use the Command Palette:
   also after a sort.
 - "DynoTable: Cancel Run" stops the run. The panel says that the run was cancelled.
 
-One statement runs at a time in a window. "DynoTable: Run Statement" runs unsaved edits as you see
-them. A lens that you click right after an edit can run the wrong text: use the command then. A
-file with a syntax error has no runnable statements. A PartiQL write does not run from the editor:
-make writes in DynoTable.
+Each window runs one statement at a time. Use "DynoTable: Run Statement" after an edit to run the
+current text, including unsaved edits. A lens can still point to the old text immediately after
+an edit. A file with a syntax error has no runnable statements. Use DynoTable to run PartiQL writes.
 
 The package has no key binding for Run, because Cmd+Enter and Ctrl+Enter are core keys. To add one,
 run "Preferences: Key Bindings" and add:
@@ -71,14 +70,13 @@ Use `ctrl+enter` on Linux and Windows. The `context` keeps the core key in all o
 - macOS (Apple silicon or Intel), Linux x64 or Windows x64. `dynotable-lsp` has no binary for
   other platforms yet.
 - DynoTable 1.20.0 or later, with the Editor integration switched on.
-- `dynotable-lsp` on your `PATH`, or nothing: when `dynotable-lsp` is not on your `PATH`, the
-  package installs the `dynotable-cli` version that it pins. It runs it with Node.js from your
-  `PATH`, or with a Node.js that it downloads.
+- The package uses `dynotable-lsp` from your `PATH`. If your `PATH` has no `dynotable-lsp`, the
+  package installs its pinned version of `dynotable-cli`. It uses Node.js from your `PATH` or
+  downloads Node.js if necessary.
 
-Start DynoTable before you open a DynoTable file. If DynoTable is not running, the file gets no
-language features, and the status bar says so: start DynoTable, then switch to the file. To let the package start DynoTable
-with no window instead, set `"launch_app": true` (Preferences → Package Settings →
-LSP-dynotable).
+Start DynoTable before you open a DynoTable file. If the status bar says the app is closed, start
+DynoTable and switch back to the file. To let the package start DynoTable in the background, set
+`"launch_app": true` (Preferences → Package Settings → LSP-dynotable).
 
 ## Pick a profile
 
@@ -93,8 +91,7 @@ have exactly one.
 
 ## After you quit DynoTable
 
-The language server stops and stays stopped. The package does not start DynoTable again. To get
-the features back:
+Quitting DynoTable stops the language server. These steps restore language features.
 
 1. Start DynoTable.
 2. Switch to a DynoTable file, or open one.
