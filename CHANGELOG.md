@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.5 — 2026-12-16
+
+- The server is `dynotable-cli` 0.1.3, which finds a snap install of DynoTable on Linux.
+
 ## 1.0.4 — 2026-11-19
 
 - When DynoTable is not running, the status bar says so when a DynoTable file opens or gets
